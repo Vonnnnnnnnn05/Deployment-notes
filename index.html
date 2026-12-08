@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPS Deployment Notebook — Ubuntu, Nginx, PHP &amp; MySQL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Mobile Header Bar -->
+  <header class="mobile-header">
+    <button
+      id="mobile-menu-btn"
+      class="icon-btn"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="sidebar"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="mobile-brand">
+      <span class="brand-badge">NOTES</span>
+      <span class="brand-title">VPS Notebook</span>
+    </div>
+    <span class="notebook-tag">10 Chapters</span>
+  </header>
+
+  <!-- Backdrop for mobile sidebar -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <div class="layout-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+              <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+              <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+              <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-name">VPS Notebook</h1>
+            <p class="brand-sub">Ubuntu &bull; Nginx &bull; PHP &bull; MySQL</p>
+          </div>
+        </div>
+        <button
+          id="sidebar-close-btn"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Notebook Info Card -->
+      <div class="notebook-card">
+        <div class="notebook-card-top">
+          <span class="notebook-card-title">Personal Deployment Notes</span>
+          <span class="notebook-badge">10 Notes</span>
+        </div>
+        <p class="notebook-card-desc">
+          My step-by-step Ubuntu VPS &amp; Nginx notes. Jot down server-specific reminders in the note box at the bottom of any chapter.
+        </p>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <label for="doc-search" class="sr-only">Search documentation</label>
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="doc-search"
+          type="search"
+          placeholder="Search steps, commands, errors..."
+          autocomplete="off"
+        >
+        <button id="clear-search-btn" class="clear-search-btn" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+
+      <!-- Step Navigation Links -->
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <p class="nav-group-title">Notebook Chapters</p>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#step-1" class="nav-link active" data-step="step-1"><span class="nav-num">01</span><span class="nav-text">Connect to the VPS</span></a></li>
+          <li><a href="#step-2" class="nav-link" data-step="step-2"><span class="nav-num">02</span><span class="nav-text">Install Required Packages</span></a></li>
+          <li><a href="#step-3" class="nav-link" data-step="step-3"><span class="nav-num">03</span><span class="nav-text">Clone GitHub Repository</span></a></li>
+          <li><a href="#step-4" class="nav-link" data-step="step-4"><span class="nav-num">04</span><span class="nav-text">Configure Nginx</span></a></li>
+          <li><a href="#step-5" class="nav-link" data-step="step-5"><span class="nav-num">05</span><span class="nav-text">Configure MySQL Database</span></a></li>
+          <li><a href="#step-6" class="nav-link" data-step="step-6"><span class="nav-num">06</span><span class="nav-text">App Database Connection</span></a></li>
+          <li><a href="#step-7" class="nav-link" data-step="step-7"><span class="nav-num">07</span><span class="nav-text">Configure File Permissions</span></a></li>
+          <li><a href="#step-8" class="nav-link" data-step="step-8"><span class="nav-num">08</span><span class="nav-text">Configure Domain &amp; DNS</span></a></li>
+          <li><a href="#step-9" class="nav-link" data-step="step-9"><span class="nav-num">09</span><span class="nav-text">Install Free SSL (Certbot)</span></a></li>
+          <li><a href="#step-10" class="nav-link" data-step="step-10"><span class="nav-num">10</span><span class="nav-text">Testing &amp; Troubleshooting</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-tip">Tip: Replace placeholders like <code>YOUR_SERVER_IP</code> and <code>PROJECT_NAME</code> with your own values.</p>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="main-content" id="main-content">
+      <!-- Hero / Introduction -->
+      <section class="hero-banner" id="overview">
+        <div class="hero-eyebrow">My Deployment Notebook</div>
+        <h2 class="hero-title">Deploying PHP &amp; MySQL Projects to an Ubuntu VPS with Nginx</h2>
+        <p class="hero-desc">
+          A practical, beginner-friendly guide documenting every step from connecting to a fresh Ubuntu server over SSH to cloning a GitHub repository, configuring Nginx and MySQL, pointing a domain, and securing the site with free HTTPS.
+        </p>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="env-badge env-bash">LINUX TERMINAL</span>
+            <span>Commands run in your Ubuntu SSH shell</span>
+          </div>
+          <div class="legend-item">
+            <span class="env-badge env-sql">MYSQL PROMPT</span>
+            <span>SQL queries run inside <code>mysql&gt;</code></span>
+          </div>
+          <div class="legend-item">
+            <span class="env-badge env-nginx">NGINX CONFIG</span>
+            <span>Server block configuration files</span>
+          </div>
+          <div class="legend-item">
+            <span class="env-badge env-php">PHP CODE</span>
+            <span>Application source code changes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="no-results" class="no-results" hidden>
+        <h3>No matching sections found</h3>
+        <p>Try searching for keywords like <code>nginx</code>, <code>mysql</code>, <code>certbot</code>, <code>permissions</code>, or <code>500</code>.</p>
+        <button id="reset-search-btn" class="btn btn-primary" type="button">Show all steps</button>
+      </div>
+
+      <!-- =========================================================
+           STEP 1: CONNECT TO THE VPS
+           ========================================================= -->
+      <article class="doc-step" id="step-1" data-step-number="1" data-title="Connect to the VPS">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 01</span>
+            <h2 class="step-title">Connect to the VPS</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            Before installing anything, you need to log in to your remote Ubuntu server from your local computer using <strong>SSH (Secure Shell)</strong>. SSH opens an encrypted terminal session directly on your VPS.
+          </p>
+
+          <h3>1.1 Log in via SSH</h3>
+          <p>
+            Open your local terminal (PowerShell, Windows Terminal, or macOS/Linux Terminal) and run the command below. Replace <code>username</code> with your server user (often <code>root</code> or <code>ubuntu</code>) and <code>YOUR_SERVER_IP</code> with your VPS public IPv4 address.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (LOCAL)</span>
+              <button class="copy-btn" type="button" aria-label="Copy SSH command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">ssh</span> username@YOUR_SERVER_IP</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>ssh</code> &mdash; Starts the Secure Shell client to connect to a remote machine.</li>
+            <li><code>username@YOUR_SERVER_IP</code> &mdash; Tells SSH which user account to log into and which server IP address to reach.</li>
+          </ul>
+
+          <h3>1.2 Update Ubuntu Package Lists and Installed Software</h3>
+          <p>
+            Once connected to your VPS, refresh Ubuntu's package index and upgrade existing system packages so you have the latest security patches before installing Nginx, PHP, or MySQL.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy apt update and upgrade commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt update
+<span class="tok-cmd">sudo</span> apt upgrade <span class="tok-flag">-y</span></code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>sudo</code> &mdash; Runs the command with administrator (superuser) privileges.</li>
+            <li><code>apt update</code> &mdash; Downloads the latest list of available software versions from Ubuntu's repositories (it does not install anything yet).</li>
+            <li><code>apt upgrade -y</code> &mdash; Upgrades all currently installed packages to their newest versions. The <code>-y</code> flag automatically answers "yes" to confirmation prompts.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 2: INSTALL REQUIRED PACKAGES
+           ========================================================= -->
+      <article class="doc-step" id="step-2" data-step-number="2" data-title="Install Required Packages">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 02</span>
+            <h2 class="step-title">Install Required Packages</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            A PHP/MySQL web application needs three core services on Ubuntu: <strong>Nginx</strong> (the web server that receives HTTP requests), <strong>PHP + PHP-FPM</strong> (to execute PHP code), and <strong>MySQL</strong> (the database server).
+          </p>
+
+          <h3>2.1 Install Nginx</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Nginx install command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt install nginx <span class="tok-flag">-y</span></code></pre>
+          </div>
+          <p>
+            <code>nginx</code> serves static files (HTML, CSS, JS, images) directly and forwards PHP requests to PHP-FPM.
+          </p>
+
+          <h3>2.2 Install PHP, PHP-FPM, and Common PHP Extensions</h3>
+          <p>
+            Unlike Apache, Nginx does not have a built-in PHP interpreter. Instead, it communicates with <strong>PHP-FPM</strong> (FastCGI Process Manager) to run <code>.php</code> scripts.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy PHP install command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt install php-fpm php-mysql php-cli php-mbstring php-xml php-curl php-zip <span class="tok-flag">-y</span></code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>php-fpm</code> &mdash; Runs PHP as a background service that Nginx talks to via a Unix socket.</li>
+            <li><code>php-mysql</code> &mdash; Allows PHP (including <code>mysqli</code> and PDO) to connect to MySQL databases.</li>
+            <li><code>php-cli</code> &mdash; Lets you run PHP scripts and tools like Composer from the terminal.</li>
+            <li><code>php-mbstring</code>, <code>php-xml</code>, <code>php-curl</code>, <code>php-zip</code> &mdash; Standard extensions needed by most modern PHP apps and frameworks (such as handling UTF-8 strings, API requests, and ZIP archives).</li>
+          </ul>
+
+          <h3>2.3 Install MySQL Server</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy MySQL install command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt install mysql-server <span class="tok-flag">-y</span></code></pre>
+          </div>
+          <p>
+            <code>mysql-server</code> installs the MySQL database engine and starts it automatically.
+          </p>
+
+          <h3>2.4 Verify Installed Services</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy service check commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">php</span> <span class="tok-flag">-v</span>
+<span class="tok-cmd">sudo</span> systemctl status nginx <span class="tok-flag">--no-pager</span>
+<span class="tok-cmd">sudo</span> systemctl status mysql <span class="tok-flag">--no-pager</span></code></pre>
+          </div>
+          <p>
+            Confirm that PHP prints its installed version (for example, <code>8.1</code> or <code>8.3</code>) and both <code>nginx</code> and <code>mysql</code> show <code>active (running)</code>.
+          </p>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 3: CLONE THE GITHUB REPOSITORY
+           ========================================================= -->
+      <article class="doc-step" id="step-3" data-step-number="3" data-title="Clone the GitHub Repository">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 03</span>
+            <h2 class="step-title">Clone the GitHub Repository</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            Next, install Git on the server and download your project files into a dedicated web directory such as <code>/var/www/app</code>.
+          </p>
+
+          <h3>3.1 Install Git and Create the App Directory</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Git install and clone commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt install git <span class="tok-flag">-y</span>
+<span class="tok-cmd">sudo</span> mkdir <span class="tok-flag">-p</span> /var/www/app
+<span class="tok-cmd">cd</span> /var/www/app
+<span class="tok-cmd">sudo</span> git clone YOUR_GITHUB_REPOSITORY_URL</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>sudo apt install git -y</code> &mdash; Installs the Git version control client.</li>
+            <li><code>sudo mkdir -p /var/www/app</code> &mdash; Creates the parent folder <code>/var/www/app</code> if it does not already exist (<code>-p</code> prevents errors if it already exists).</li>
+            <li><code>cd /var/www/app</code> &mdash; Changes your current working directory to <code>/var/www/app</code>.</li>
+            <li><code>sudo git clone YOUR_GITHUB_REPOSITORY_URL</code> &mdash; Downloads the repository into <code>/var/www/app/PROJECT_NAME</code>.</li>
+          </ul>
+
+          <h3>3.2 Verify the Cloned Files</h3>
+          <p>
+            Move into your newly cloned project folder and list its contents to make sure your PHP files, assets, and database scripts are present.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy directory verification commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">cd</span> /var/www/app/PROJECT_NAME
+<span class="tok-cmd">ls</span> <span class="tok-flag">-la</span></code></pre>
+          </div>
+
+          <div class="callout callout-info">
+            <strong>Laravel / Composer Projects:</strong>
+            <p>
+              Plain PHP projects are ready to serve immediately after cloning. If your project uses <strong>Laravel</strong> or Composer dependencies, you will also need to install Composer and run <code>composer install --no-dev --optimize-autoloader</code> inside <code>/var/www/app/PROJECT_NAME</code>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 4: CONFIGURE NGINX
+           ========================================================= -->
+      <article class="doc-step" id="step-4" data-step-number="4" data-title="Configure Nginx (Sites Available and Sites Enabled)">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 04</span>
+            <h2 class="step-title">Configure Nginx (Sites Available &amp; Sites Enabled)</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            Nginx organizes website configurations into two directories so you can prepare or disable sites without deleting their configuration files:
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4><code>/etc/nginx/sites-available/</code></h4>
+              <p>Stores <strong>all</strong> your site configuration files (both active and inactive). Think of this as your library of site configs.</p>
+            </div>
+            <div class="compare-card">
+              <h4><code>/etc/nginx/sites-enabled/</code></h4>
+              <p>Contains <strong>symbolic links (shortcuts)</strong> pointing to the configs in <code>sites-available</code> that Nginx should actively serve.</p>
+            </div>
+          </div>
+
+          <h3>4.1 Create a New Server Block Configuration</h3>
+          <p>
+            Create a configuration file named after your project inside <code>sites-available</code>:
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy nano Nginx config command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> nano /etc/nginx/sites-available/PROJECT_NAME</code></pre>
+          </div>
+
+          <p>
+            Paste the following sample Nginx server block for a standard PHP application. Replace <code>YOUR_DOMAIN</code>, <code>PROJECT_NAME</code>, and check your PHP-FPM socket path (for example, <code>php8.1-fpm.sock</code> or <code>php8.3-fpm.sock</code>, which you can check with <code>ls /var/run/php/</code>).
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-nginx">NGINX CONFIG (/etc/nginx/sites-available/PROJECT_NAME)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Nginx server block">Copy</button>
+            </div>
+            <pre><code class="lang-nginx"><span class="tok-kw">server</span> {
+    <span class="tok-key">listen</span> 80;
+    <span class="tok-key">server_name</span> YOUR_DOMAIN www.YOUR_DOMAIN;
+
+    <span class="tok-key">root</span> /var/www/app/PROJECT_NAME;
+    <span class="tok-key">index</span> index.php index.html index.htm;
+
+    <span class="tok-kw">location</span> / {
+        <span class="tok-key">try_files</span> $uri $uri/ =404;
+    }
+
+    <span class="tok-kw">location</span> ~ \.php$ {
+        <span class="tok-key">include</span> snippets/fastcgi-php.conf;
+        <span class="tok-key">fastcgi_pass</span> unix:/var/run/php/php8.3-fpm.sock;
+    }
+
+    <span class="tok-kw">location</span> ~ /\.ht {
+        <span class="tok-key">deny</span> all;
+    }
+}</code></pre>
+          </div>
+
+          <div class="callout callout-info">
+            <strong>Laravel Difference:</strong>
+            <p>
+              If your project is a <strong>Laravel</strong> app, point <code>root</code> to the <code>public</code> subfolder (<code>root /var/www/app/PROJECT_NAME/public;</code>) and update <code>try_files</code> to route requests through <code>index.php</code>:
+              <code>try_files $uri $uri/ /index.php?$query_string;</code>
+            </p>
+          </div>
+
+          <h3>4.2 Enable the Site, Test Syntax, and Reload Nginx</h3>
+          <p>
+            Save and exit Nano (<code>Ctrl + O</code>, <code>Enter</code>, then <code>Ctrl + X</code>). Next, create a symbolic link in <code>sites-enabled</code>, verify the syntax, and reload Nginx.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Nginx enable and reload commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> ln <span class="tok-flag">-s</span> /etc/nginx/sites-available/PROJECT_NAME /etc/nginx/sites-enabled/
+<span class="tok-cmd">sudo</span> nginx <span class="tok-flag">-t</span>
+<span class="tok-cmd">sudo</span> systemctl reload nginx</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>ln -s ...</code> &mdash; Creates a symbolic link so Nginx loads your config without duplicating the file.</li>
+            <li><code>sudo nginx -t</code> &mdash; Checks all Nginx config files for syntax errors before applying them. Always run this first!</li>
+            <li><code>sudo systemctl reload nginx</code> &mdash; Applies the new configuration gracefully without dropping active connections.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 5: CONFIGURE DATABASE (MYSQL)
+           ========================================================= -->
+      <article class="doc-step" id="step-5" data-step-number="5" data-title="Configure Database (MySQL)">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 05</span>
+            <h2 class="step-title">Configure Database (MySQL)</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            In this step, you will create a database, set up a dedicated MySQL user for your application (instead of using <code>root</code>), and import your project's <code>.sql</code> schema file.
+          </p>
+
+          <div class="callout callout-warn">
+            <strong>Terminal vs. MySQL Prompt:</strong>
+            <p>
+              Pay close attention to the badges on the code blocks below. Commands with <strong>LINUX TERMINAL</strong> are run in bash, while commands with <strong>MYSQL PROMPT</strong> are run inside the <code>mysql&gt;</code> shell and must end with a semicolon (<code>;</code>).
+            </p>
+          </div>
+
+          <h3>5.1 Open the MySQL Shell</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy sudo mysql command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> mysql</code></pre>
+          </div>
+
+          <h3>5.2 Create Database, Dedicated User, and Grant Privileges</h3>
+          <p>
+            Inside the <code>mysql&gt;</code> prompt, run the following SQL statements. Replace <code>YOUR_STRONG_PASSWORD</code> with a secure password.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-sql">MYSQL PROMPT (mysql&gt;)</span>
+              <button class="copy-btn" type="button" aria-label="Copy MySQL user and database SQL">Copy</button>
+            </div>
+            <pre><code class="lang-sql"><span class="tok-kw">CREATE DATABASE</span> reco;
+
+<span class="tok-kw">CREATE USER</span> <span class="tok-str">'jobreco'</span>@<span class="tok-str">'localhost'</span> <span class="tok-kw">IDENTIFIED BY</span> <span class="tok-str">'YOUR_STRONG_PASSWORD'</span>;
+
+<span class="tok-kw">GRANT ALL PRIVILEGES ON</span> reco.* <span class="tok-kw">TO</span> <span class="tok-str">'jobreco'</span>@<span class="tok-str">'localhost'</span>;
+
+<span class="tok-kw">FLUSH PRIVILEGES</span>;
+
+<span class="tok-kw">EXIT</span>;</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>CREATE DATABASE reco;</code> &mdash; Creates a new empty database named <code>reco</code>.</li>
+            <li><code>CREATE USER 'jobreco'@'localhost' ...</code> &mdash; Creates a dedicated user that can only connect from the same server (<code>localhost</code>).</li>
+            <li><code>GRANT ALL PRIVILEGES ON reco.* ...</code> &mdash; Gives <code>jobreco</code> full control over tables in <code>reco</code>, without giving access to other databases on the server.</li>
+            <li><code>FLUSH PRIVILEGES;</code> &mdash; Reloads MySQL's permission tables so the new user works immediately.</li>
+            <li><code>EXIT;</code> &mdash; Returns you to the Linux terminal.</li>
+          </ul>
+
+          <h3>5.3 Import an Existing <code>.sql</code> File</h3>
+          <p>
+            Back in the <strong>Linux terminal</strong>, import your database dump into the newly created <code>reco</code> database using input redirection (<code>&lt;</code>):
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy SQL import command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> mysql reco &lt; /var/www/app/PROJECT_NAME/db/reco.sql</code></pre>
+          </div>
+
+          <h3>5.4 Verify Imported Tables and Permissions</h3>
+          <p>
+            Log back into MySQL (you can also test logging in as your new user with <code>mysql -u jobreco -p</code>) and check that all tables were imported:
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-sql">MYSQL PROMPT (mysql&gt;)</span>
+              <button class="copy-btn" type="button" aria-label="Copy SQL verification commands">Copy</button>
+            </div>
+            <pre><code class="lang-sql"><span class="tok-kw">USE</span> reco;
+<span class="tok-kw">SHOW TABLES</span>;
+<span class="tok-kw">SHOW GRANTS FOR</span> <span class="tok-str">'jobreco'</span>@<span class="tok-str">'localhost'</span>;</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 6: CONFIGURE APPLICATION DATABASE CONNECTION
+           ========================================================= -->
+      <article class="doc-step" id="step-6" data-step-number="6" data-title="Configure Application Database Connection">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 06</span>
+            <h2 class="step-title">Configure Application Database Connection</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            Update your PHP application's database configuration file so it connects using the dedicated MySQL user and database you created in Step 5.
+          </p>
+
+          <h3>6.1 Example Using <code>mysqli_connect()</code></h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-php">PHP CODE (config/db.php)</span>
+              <button class="copy-btn" type="button" aria-label="Copy PHP mysqli_connect example">Copy</button>
+            </div>
+            <pre><code class="lang-php"><span class="tok-var">$conn</span> = <span class="tok-fn">mysqli_connect</span>(
+    <span class="tok-str">"localhost"</span>,
+    <span class="tok-str">"jobreco"</span>,
+    <span class="tok-str">"YOUR_STRONG_PASSWORD"</span>,
+    <span class="tok-str">"reco"</span>
+);
+
+<span class="tok-kw">if</span> (!<span class="tok-var">$conn</span>) {
+    <span class="tok-fn">die</span>(<span class="tok-str">"Database connection failed: "</span> . <span class="tok-fn">mysqli_connect_error</span>());
+}</code></pre>
+          </div>
+
+          <div class="callout callout-danger">
+            <strong>Never Commit Real Credentials to GitHub:</strong>
+            <p>
+              If you commit real database passwords to a Git repository (especially a public one), anyone can read them and compromise your database. Instead:
+            </p>
+            <ul>
+              <li>Keep a template file like <code>config/db.example.php</code> or <code>.env.example</code> in Git with placeholder values.</li>
+              <li>Add your real <code>config/db.php</code> or <code>.env</code> file to <code>.gitignore</code> so Git never uploads it.</li>
+              <li>Edit the real credentials directly on the VPS after cloning.</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-info">
+            <strong>Laravel Difference:</strong>
+            <p>
+              Laravel applications do not use raw <code>mysqli_connect()</code> calls. Instead, copy <code>.env.example</code> to <code>.env</code> on the server and set <code>DB_HOST=127.0.0.1</code>, <code>DB_DATABASE=reco</code>, <code>DB_USERNAME=jobreco</code>, and <code>DB_PASSWORD=YOUR_STRONG_PASSWORD</code>, then run <code>php artisan migrate</code> if needed.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 7: CONFIGURE FILE PERMISSIONS
+           ========================================================= -->
+      <article class="doc-step" id="step-7" data-step-number="7" data-title="Configure File Permissions">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 07</span>
+            <h2 class="step-title">Configure File Permissions</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            On Ubuntu, Nginx and PHP-FPM run under the <code>www-data</code> user and group. If your project files are owned by <code>root</code> with restrictive permissions, Nginx may fail to read them or return a <strong>403 Forbidden</strong> error.
+          </p>
+
+          <h3>7.1 Set Ownership and Standard Permissions</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy chown and chmod commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> chown <span class="tok-flag">-R</span> www-data:www-data /var/www/app/PROJECT_NAME
+<span class="tok-cmd">sudo</span> find /var/www/app/PROJECT_NAME <span class="tok-flag">-type d -exec</span> chmod 755 {} \;
+<span class="tok-cmd">sudo</span> find /var/www/app/PROJECT_NAME <span class="tok-flag">-type f -exec</span> chmod 644 {} \;</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><code>chown -R www-data:www-data ...</code> &mdash; Recursively sets the owner and group of the project folder to <code>www-data</code>.</li>
+            <li><code>-type d -exec chmod 755 {} \;</code> &mdash; Sets directory permissions to <code>755</code> (owner can read/write/enter; Nginx and others can read/enter).</li>
+            <li><code>-type f -exec chmod 644 {} \;</code> &mdash; Sets file permissions to <code>644</code> (owner can read/write; others can only read). Never use <code>chmod 777</code> in production!</li>
+          </ul>
+
+          <div class="callout callout-info">
+            <strong>Writable Directories:</strong>
+            <p>
+              If your application saves user uploads, logs, or cache files (for example an <code>uploads/</code> folder, or Laravel's <code>storage/</code> and <code>bootstrap/cache/</code> directories), grant write access specifically to those folders (e.g., <code>sudo chmod -R 775 /var/www/app/PROJECT_NAME/uploads</code>) rather than opening the entire project.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 8: CONFIGURE DOMAIN AND DNS
+           ========================================================= -->
+      <article class="doc-step" id="step-8" data-step-number="8" data-title="Configure Domain and DNS">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 08</span>
+            <h2 class="step-title">Configure Domain and DNS</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            To access your website by a domain name instead of an IP address, log in to your domain registrar or DNS provider (such as Cloudflare, Namecheap, or GoDaddy) and point your domain to your VPS public IP.
+          </p>
+
+          <h3>8.1 Required DNS Records</h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Host / Name</th>
+                  <th>Value / Points To</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>A</code></td>
+                  <td><code>@</code></td>
+                  <td><code>YOUR_SERVER_IP</code></td>
+                  <td>Points the root domain (<code>YOUR_DOMAIN</code>) to your VPS.</td>
+                </tr>
+                <tr>
+                  <td><code>A</code> (or <code>CNAME</code>)</td>
+                  <td><code>www</code></td>
+                  <td><code>YOUR_SERVER_IP</code> (or <code>YOUR_DOMAIN</code>)</td>
+                  <td>Optional: points <code>www.YOUR_DOMAIN</code> to the same server.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>8.2 DNS Propagation &amp; Verification</h3>
+          <p>
+            After saving DNS records, changes take time to spread across global DNS servers (called <strong>DNS propagation</strong>). This usually takes a few minutes, though it can occasionally take up to 24&ndash;48 hours.
+          </p>
+          <p>
+            Check whether your domain resolves to your VPS IP before running Certbot:
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL</span>
+              <button class="copy-btn" type="button" aria-label="Copy DNS check commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">dig</span> YOUR_DOMAIN +short
+<span class="tok-cmd">dig</span> www.YOUR_DOMAIN +short</code></pre>
+          </div>
+          <p>
+            Both commands should output <code>YOUR_SERVER_IP</code>. (On Windows PowerShell without <code>dig</code>, you can run <code>nslookup YOUR_DOMAIN</code>.)
+          </p>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 9: INSTALL FREE SSL USING CERTBOT
+           ========================================================= -->
+      <article class="doc-step" id="step-9" data-step-number="9" data-title="Install Free SSL Using Certbot">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 09</span>
+            <h2 class="step-title">Install Free SSL Using Certbot</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            Once your domain resolves to your VPS IP, use <strong>Certbot</strong> and <strong>Let's Encrypt</strong> to install a free SSL/TLS certificate so visitors connect securely over <code>https://</code>.
+          </p>
+
+          <h3>9.1 Install Certbot and the Nginx Plugin</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Certbot install command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> apt install certbot python3-certbot-nginx <span class="tok-flag">-y</span></code></pre>
+          </div>
+
+          <h3>9.2 Generate the SSL Certificate</h3>
+          <p>
+            Run Certbot with the <code>--nginx</code> plugin. It verifies domain ownership, obtains the certificate, and automatically updates your Nginx server block to enable HTTPS and redirect HTTP traffic to HTTPS.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Certbot certificate command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> certbot <span class="tok-flag">--nginx -d</span> YOUR_DOMAIN <span class="tok-flag">-d</span> www.YOUR_DOMAIN</code></pre>
+          </div>
+
+          <ul class="explain-list">
+            <li><strong>HTTP to HTTPS Redirection:</strong> Certbot adds a redirect block listening on port <code>80</code> that automatically sends visitors to <code>https://YOUR_DOMAIN</code> on port <code>443</code>.</li>
+            <li><strong>Automatic Renewal:</strong> Let's Encrypt certificates expire every 90 days, and Certbot installs a background systemd timer that renews them automatically before expiration.</li>
+          </ul>
+
+          <h3>9.3 Test Automatic Renewal</h3>
+          <p>
+            Verify that automatic renewal works without actually replacing your live certificate:
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Certbot dry-run command">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> certbot renew <span class="tok-flag">--dry-run</span></code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           STEP 10: TESTING AND TROUBLESHOOTING
+           ========================================================= -->
+      <article class="doc-step" id="step-10" data-step-number="10" data-title="Testing and Troubleshooting">
+        <header class="step-header">
+          <div class="step-header-left">
+            <span class="step-pill">Note 10</span>
+            <h2 class="step-title">Testing &amp; Troubleshooting</h2>
+          </div>
+        </header>
+
+        <div class="step-body">
+          <p>
+            If your site does not load as expected, start by checking service statuses and Nginx error logs. Use the diagnostic commands below and expand any error scenario for the fix.
+          </p>
+
+          <h3>10.1 Useful Diagnostic Commands</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="env-badge env-bash">LINUX TERMINAL (VPS)</span>
+              <button class="copy-btn" type="button" aria-label="Copy diagnostic commands">Copy</button>
+            </div>
+            <pre><code class="lang-bash"><span class="tok-cmd">sudo</span> nginx <span class="tok-flag">-t</span>
+<span class="tok-cmd">sudo</span> systemctl status nginx
+<span class="tok-cmd">sudo</span> systemctl status mysql
+<span class="tok-cmd">sudo</span> systemctl status php*-fpm
+<span class="tok-cmd">sudo</span> tail <span class="tok-flag">-n</span> 50 /var/log/nginx/error.log
+<span class="tok-cmd">sudo</span> journalctl <span class="tok-flag">-u</span> nginx <span class="tok-flag">-n</span> 50</code></pre>
+          </div>
+
+          <h3>10.2 Common Issues &amp; Solutions</h3>
+          <div class="accordion-list" id="troubleshooting-accordions">
+            <!-- Issue 1 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">403</span> Nginx 403 Forbidden</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> Nginx does not have permission to read the project folder, or there is no matching index file (<code>index.php</code> / <code>index.html</code>) in the <code>root</code> directory.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Verify <code>root</code> in your Nginx config points to the right folder (e.g., <code>/var/www/app/PROJECT_NAME</code>, or <code>.../public</code> for Laravel).</li>
+                  <li>Re-apply ownership and permissions from Step 7: <code>sudo chown -R www-data:www-data /var/www/app/PROJECT_NAME</code> and <code>755</code>/<code>644</code>.</li>
+                  <li>Ensure <code>index.php</code> is listed in the <code>index</code> directive.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 2 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">404</span> Nginx 404 Not Found</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> The requested URL path does not exist on disk, the symlink in <code>sites-enabled</code> is missing, or a framework router needs <code>try_files</code>.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Confirm the symlink exists: <code>ls -l /etc/nginx/sites-enabled/</code>.</li>
+                  <li>Check that <code>server_name</code> matches the domain you are visiting.</li>
+                  <li>For frameworks with clean URLs (like Laravel), use <code>try_files $uri $uri/ /index.php?$query_string;</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 3 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">500</span> HTTP 500 Internal Server Error</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> A PHP runtime error, missing PHP extension, or syntax error in your application code.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Inspect the last 50 lines of Nginx's error log: <code>sudo tail -n 50 /var/log/nginx/error.log</code>.</li>
+                  <li>Check PHP-FPM logs in <code>/var/log/php*-fpm.log</code>.</li>
+                  <li>Verify required PHP extensions (like <code>php-mysql</code> or <code>php-mbstring</code>) are installed and restart PHP-FPM.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 4 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">SQL</span> MySQL Access Denied</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> Wrong username/password, host mismatch (<code>localhost</code> vs <code>127.0.0.1</code>), or missing privileges.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Test logging in directly: <code>mysql -u jobreco -p</code>.</li>
+                  <li>Inside <code>sudo mysql</code>, verify grants with <code>SHOW GRANTS FOR 'jobreco'@'localhost';</code>.</li>
+                  <li>If needed, re-run <code>GRANT ALL PRIVILEGES ON reco.* TO 'jobreco'@'localhost';</code> and <code>FLUSH PRIVILEGES;</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 5 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">DB</span> Database Connection Failed</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> MySQL service is stopped, database name is misspelled, or <code>mysqli_connect()</code> credentials do not match Step 5.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Check MySQL is running: <code>sudo systemctl status mysql</code>.</li>
+                  <li>Double-check host, username, password, and database name in your PHP config file.</li>
+                  <li>Confirm the database exists in MySQL with <code>SHOW DATABASES;</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 6 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">CFG</span> Nginx Configuration Syntax Errors</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> Missing semicolon (<code>;</code>), unclosed curly brace (<code>}</code>), or typo in a directive inside <code>/etc/nginx/sites-available/PROJECT_NAME</code>.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Run <code>sudo nginx -t</code>; it prints the exact file path and line number of the error.</li>
+                  <li>Fix the line in <code>nano</code>, run <code>sudo nginx -t</code> again until it says <code>syntax is ok</code> and <code>test is successful</code>, then run <code>sudo systemctl reload nginx</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 7 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">FPM</span> PHP-FPM Service Not Running (502 Bad Gateway)</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> Nginx cannot reach the PHP-FPM socket because PHP-FPM is stopped or the Nginx config points to the wrong PHP version socket.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Check status: <code>sudo systemctl status php*-fpm</code> and start it if inactive: <code>sudo systemctl start php8.3-fpm</code> (use your installed version).</li>
+                  <li>List the actual socket file with <code>ls /var/run/php/</code> and ensure <code>fastcgi_pass</code> in Nginx matches it exactly.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Issue 8 -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-title"><span class="err-code">SSL</span> SSL Certificate Errors</span>
+                <span class="accordion-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p><strong>Cause:</strong> Certbot failed because DNS hasn't propagated yet, port <code>80</code>/<code>443</code> is blocked by a firewall, or the Nginx <code>server_name</code> doesn't match.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                  <li>Verify DNS points to your VPS IP using <code>dig YOUR_DOMAIN +short</code>.</li>
+                  <li>Ensure UFW/cloud firewall allows HTTP and HTTPS: <code>sudo ufw allow 'Nginx Full'</code>.</li>
+                  <li>Confirm <code>server_name</code> in Nginx includes both <code>YOUR_DOMAIN</code> and <code>www.YOUR_DOMAIN</code>, then re-run Certbot.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Previous / Next Step Navigation -->
+      <nav class="step-pager" aria-label="Step pagination">
+        <button id="prev-step-btn" class="pager-btn" type="button" disabled>
+          <span class="pager-dir">&larr; Previous</span>
+          <span id="prev-step-label" class="pager-label">Start of Guide</span>
+        </button>
+        <button id="next-step-btn" class="pager-btn pager-btn-next" type="button">
+          <span class="pager-dir">Next &rarr;</span>
+          <span id="next-step-label" class="pager-label">Step 02: Install Required Packages</span>
+        </button>
+      </nav>
+
+      <footer class="doc-footer">
+        <p>VPS Deployment Notebook &bull; Built with semantic HTML, CSS, and vanilla JavaScript. Edit <code>index.html</code> anytime to add new server notes.</p>
+      </footer>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="toc-sidebar" aria-label="On this page">
+      <div class="toc-inner">
+        <p class="toc-title">On This Page</p>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#overview" class="toc-link">Overview</a></li>
+          <li><a href="#step-1" class="toc-link" data-step="step-1">1. Connect to the VPS</a></li>
+          <li><a href="#step-2" class="toc-link" data-step="step-2">2. Install Required Packages</a></li>
+          <li><a href="#step-3" class="toc-link" data-step="step-3">3. Clone GitHub Repository</a></li>
+          <li><a href="#step-4" class="toc-link" data-step="step-4">4. Configure Nginx</a></li>
+          <li><a href="#step-5" class="toc-link" data-step="step-5">5. Configure MySQL Database</a></li>
+          <li><a href="#step-6" class="toc-link" data-step="step-6">6. App Database Connection</a></li>
+          <li><a href="#step-7" class="toc-link" data-step="step-7">7. Configure File Permissions</a></li>
+          <li><a href="#step-8" class="toc-link" data-step="step-8">8. Configure Domain &amp; DNS</a></li>
+          <li><a href="#step-9" class="toc-link" data-step="step-9">9. Install Free SSL</a></li>
+          <li><a href="#step-10" class="toc-link" data-step="step-10">10. Testing &amp; Troubleshooting</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
